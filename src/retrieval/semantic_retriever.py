@@ -24,7 +24,7 @@ class SemanticRetriever:
         self.model = SentenceTransformer(
             metadata["model"],
             device="cpu",
-            local_files_only=True
+            local_files_only=False
         )
 
         self.indexes = {
