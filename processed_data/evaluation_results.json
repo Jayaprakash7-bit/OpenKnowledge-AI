@@ -1,0 +1,131 @@
+{
+    "total_questions": 8,
+    "hit_rate_at_5": 1.0,
+    "mrr_at_5": 0.7708333333333333,
+    "results": [
+        {
+            "organization": "python",
+            "question": "How do I append an item to a Python list?",
+            "expected": [
+                "datastructures.html",
+                "stdtypes.html"
+            ],
+            "matched_rank": 1,
+            "retrieved_sources": [
+                "https://docs.python.org/3.15/tutorial/datastructures.html",
+                "https://docs.python.org/3.15/tutorial/datastructures.html",
+                "https://docs.python.org/3.15/tutorial/introduction.html",
+                "https://docs.python.org/3.15/library/collections.html",
+                "https://docs.python.org/3.15/builtins/stdtypes.html"
+            ]
+        },
+        {
+            "organization": "python",
+            "question": "How do Python exceptions work?",
+            "expected": [
+                "errors.html",
+                "exceptions.html"
+            ],
+            "matched_rank": 3,
+            "retrieved_sources": [
+                "https://docs.python.org/3.15/reference/executionmodel.html",
+                "https://docs.python.org/3.15/c-api/intro.html",
+                "https://docs.python.org/3.15/c-api/exceptions.html",
+                "https://docs.python.org/3.15/tutorial/errors.html",
+                "https://docs.python.org/3.15/extending/extending.html"
+            ]
+        },
+        {
+            "organization": "fastapi",
+            "question": "How do I create my first FastAPI application?",
+            "expected": [
+                "first-steps"
+            ],
+            "matched_rank": 1,
+            "retrieved_sources": [
+                "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                "https://fastapi.tiangolo.com/tutorial/",
+                "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                "https://fastapi.tiangolo.com/advanced/sub-applications/",
+                "https://fastapi.tiangolo.com/tutorial/testing/"
+            ]
+        },
+        {
+            "organization": "fastapi",
+            "question": "How does dependency injection work in FastAPI?",
+            "expected": [
+                "dependencies"
+            ],
+            "matched_rank": 2,
+            "retrieved_sources": [
+                "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+                "https://fastapi.tiangolo.com/tutorial/dependencies/",
+                "https://fastapi.tiangolo.com/tutorial/dependencies/",
+                "https://fastapi.tiangolo.com/features/",
+                "https://fastapi.tiangolo.com/tutorial/dependencies/"
+            ]
+        },
+        {
+            "organization": "pytorch",
+            "question": "How does automatic differentiation work using Python?",
+            "expected": [
+                "docs/source/autograd.md",
+                "docs/source/notes/autograd.md"
+            ],
+            "matched_rank": 1,
+            "retrieved_sources": [
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/notes/autograd.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/library.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md"
+            ]
+        },
+        {
+            "organization": "pytorch",
+            "question": "How do I use an optimizer in PyTorch?",
+            "expected": [
+                "optim.md"
+            ],
+            "matched_rank": 3,
+            "retrieved_sources": [
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/community/contribution_guide.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/notes/modules.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/optim.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/complex_numbers.md",
+                "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/notes/modules.md"
+            ]
+        },
+        {
+            "organization": "scikit-learn",
+            "question": "How does Random Forest classification work?",
+            "expected": [
+                "ensemble.rst",
+                "forest"
+            ],
+            "matched_rank": 1,
+            "retrieved_sources": [
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst"
+            ]
+        },
+        {
+            "organization": "scikit-learn",
+            "question": "How do I use cross-validation?",
+            "expected": [
+                "cross_validation.rst"
+            ],
+            "matched_rank": 1,
+            "retrieved_sources": [
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/cross_validation.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/cross_validation.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/linear_model.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/cross_validation.rst",
+                "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/cross_validation.rst"
+            ]
+        }
+    ]
+}

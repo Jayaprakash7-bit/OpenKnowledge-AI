@@ -1,0 +1,14 @@
+torch
+sentence-transformers
+transformers
+faiss-cpu
+numpy
+beautifulsoup4
+lxml
+markdownify
+google-genai
+python-dotenv
+requests
+fastapi
+uvicorn
+streamlit

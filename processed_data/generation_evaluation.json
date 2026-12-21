@@ -1,0 +1,227 @@
+[
+    {
+        "organization": "python",
+        "question": "What is the difference between a list and tuple?",
+        "answer": "Based on the provided documentation, the differences between lists and tuples can be categorized by their mutability, typical usage, and intended data structure roles.\n\n### 1. Mutability\n*   **Lists are mutable:** This means you can change, add, or replace their elements after the list has been created [1, 3].\n*   **Tuples are immutable:** Once a tuple is created, you cannot replace any of its elements with a new value [1]. Attempting to assign a value to an item in a tuple will result in a `TypeError` [4, 5].\n\n### 2. Usage and Purpose\n*   **Tuples:** These function similarly to Pascal `records` or C `structs`. They are typically used for small, heterogeneous collections of related data that are operated on as a group [1]. Elements are usually accessed via unpacking, indexing, or by attribute (e.g., `namedtuples`) [3]. A common example is representing a Cartesian coordinate (e.g., a tuple of two or three numbers) [1].\n*   **Lists:** These function more like arrays in other languages. They are generally used to hold a varying number of objects that are homogeneous (all of the same type) and are operated on one-by-one, such as iterating over them [1, 3]. An example is the list of strings returned by `os.listdir('.')` [1].\n\n### 3. Technical Properties\n*   **Dictionary Keys:** Because tuples are immutable, most are hashable and can be used as dictionary keys. Lists are mutable and therefore cannot be used as dictionary keys [1].\n*   **Syntax:** When displayed, tuples are always enclosed in parentheses, whereas lists are displayed with square brackets [3, 5].\n*   **Containment:** While tuples themselves are immutable, they can contain mutable objects, such as lists [3, 5].\n\n### Summary Table\n| Feature | List | Tuple |\n| :--- | :--- | :--- |\n| **Mutability** | Mutable [1, 3] | Immutable [1, 3] |\n| **Common Use** | Homogeneous data, iterated [1, 3] | Heterogeneous records, unpacked [1, 3] |\n| **Dictionary Keys** | No [1] | Yes (if hashable) [1] |\n| **Output Syntax** | `[...]` | `(...)` [3, 5] |",
+        "sources": [
+            {
+                "id": 1,
+                "title": "Design and History FAQ — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/faq/design.html",
+                "score": 4.591063022613525
+            },
+            {
+                "id": 2,
+                "title": "Programming FAQ — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/faq/programming.html",
+                "score": 3.5886454582214355
+            },
+            {
+                "id": 3,
+                "title": "5. Data Structures — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/tutorial/datastructures.html",
+                "score": 0.9458802938461304
+            },
+            {
+                "id": 4,
+                "title": "Programming FAQ — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/faq/programming.html",
+                "score": 0.7922066450119019
+            },
+            {
+                "id": 5,
+                "title": "5. Data Structures — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/tutorial/datastructures.html",
+                "score": 0.7270740270614624
+            }
+        ],
+        "response_time": 9.53,
+        "citation_present": true,
+        "invalid_citations": [],
+        "human_review": {
+            "correctness": null,
+            "groundedness": null,
+            "completeness": null
+        }
+    },
+    {
+        "organization": "fastapi",
+        "question": "How do I create a GET endpoint in FastAPI?",
+        "answer": "To create a GET endpoint in FastAPI, you use the `@app.get()` decorator above a function. The decorator specifies the URL path for the endpoint [3, 4].\n\n### Example\nTo define an endpoint, you must first create an instance of the `FastAPI` class, then use the `@app.get()` decorator on an `async` or standard function [3, 4]:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\nasync def root():\n    return {\"message\": \"Hello World\"}\n```\n\n### Path Parameters\nYou can include path parameters in your URL by enclosing them in curly braces `{}`. These parameters are then passed into your function as arguments [4]:\n\n```python\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}\n```\n\nIn this example, `item_id` is a path parameter, and `q` is an optional query parameter [4].",
+        "sources": [
+            {
+                "id": 1,
+                "title": "Simple OAuth2 with Password and Bearer",
+                "url": "https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/",
+                "score": 3.7175774574279785
+            },
+            {
+                "id": 2,
+                "title": "OpenTelemetry",
+                "url": "https://fastapi.tiangolo.com/advanced/opentelemetry/",
+                "score": 3.065007448196411
+            },
+            {
+                "id": 3,
+                "title": "First Steps",
+                "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                "score": 2.1171348094940186
+            },
+            {
+                "id": 4,
+                "title": "FastAPI in Containers - Docker",
+                "url": "https://fastapi.tiangolo.com/deployment/docker/",
+                "score": 2.0910425186157227
+            },
+            {
+                "id": 5,
+                "title": "Lifespan Dependencies",
+                "url": "https://fastapi.tiangolo.com/advanced/lifespan/",
+                "score": 2.019902229309082
+            }
+        ],
+        "response_time": 4.07,
+        "citation_present": true,
+        "invalid_citations": [],
+        "human_review": {
+            "correctness": null,
+            "groundedness": null,
+            "completeness": null
+        }
+    },
+    {
+        "organization": "pytorch",
+        "question": "Explain automatic differentiation using Python.",
+        "answer": "Automatic differentiation in Python using PyTorch's `torch.autograd` package allows for the automatic computation of gradients for tensor operations. \n\nBased on the provided documentation, here are the key concepts for using automatic differentiation:\n\n### Enabling Autograd\nYou no longer need to use the deprecated `Variable` API. Instead, you can enable automatic differentiation directly on `Tensor` objects by setting the `requires_grad` argument to `True` during creation [2].\n\n**Example:**\n```python\n# Creating a tensor that tracks operations for autograd\nautograd_tensor = torch.randn((2, 3, 4), requires_grad=True)\n```\n\n### Key Features and Constraints\n\n*   **Method Usage:** Standard autograd methods like `.backward()`, `.detach()`, and `.register_hook()` are available directly on `Tensor` objects [2].\n*   **In-place Correctness:** The system tracks in-place operations. If a tensor is saved for a backward pass and subsequently modified in-place, the system will raise an error when the backward pass begins. This mechanism ensures that computed gradients remain correct [1].\n*   **Custom Operations:** When defining custom operators, `out=` operators do not support automatic differentiation if any argument requires a gradient [4].\n*   **Forward-mode AD:** PyTorch also supports forward-mode automatic differentiation (currently in beta), which provides tools like `forward_ad.make_dual` and `forward_ad.unpack_dual` to work with dual numbers for computing directional derivatives [5].\n*   **Custom Functions:** You can define custom behavior for autograd by subclassing `Function`, which allows you to define specific `forward` and `backward` logic [3].\n\nThe provided documentation does not contain a complete end-to-end example of a training loop, but it outlines the essential mechanisms for enabling autograd on tensors and ensuring correctness during computation.",
+        "sources": [
+            {
+                "id": 1,
+                "title": "Automatic differentiation package - torch.autograd",
+                "url": "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md",
+                "score": 2.195666790008545
+            },
+            {
+                "id": 2,
+                "title": "Automatic differentiation package - torch.autograd",
+                "url": "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md",
+                "score": 2.0133790969848633
+            },
+            {
+                "id": 3,
+                "title": "Automatic differentiation package - torch.autograd",
+                "url": "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md",
+                "score": 1.7602148056030273
+            },
+            {
+                "id": 4,
+                "title": "torch.library",
+                "url": "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/library.md",
+                "score": 1.5516144037246704
+            },
+            {
+                "id": 5,
+                "title": "Automatic differentiation package - torch.autograd",
+                "url": "https://github.com/pytorch/pytorch/blob/7aac8ba0d6392bd59e4f1e015a3a84f2aece7e40/docs/source/autograd.md",
+                "score": 1.2973577976226807
+            }
+        ],
+        "response_time": 41.96,
+        "citation_present": true,
+        "invalid_citations": [],
+        "human_review": {
+            "correctness": null,
+            "groundedness": null,
+            "completeness": null
+        }
+    },
+    {
+        "organization": "scikit-learn",
+        "question": "What is Random Forest classification?",
+        "answer": "Random Forest classification is an ensemble learning method that builds a \"forest\" of multiple decision trees to improve predictive performance and reduce variance [1, 3].\n\n### Key Characteristics\n*   **Sources of Randomness:** Random Forests use two forms of randomness to ensure individual trees have decoupled prediction errors:\n    1.  **Bootstrapping:** Each tree is built from a sample drawn with replacement from the training set [1].\n    2.  **Feature Selection:** When constructing each tree, only a random subset of features is considered at each split. The number of features considered is controlled by the `max_features` parameter [1].\n*   **Variance Reduction:** Individual decision trees often suffer from high variance and overfitting. By injecting randomness and averaging the predictions of these diverse trees, the forest reduces variance, which often results in a significantly better overall model [1, 3].\n*   **Splitting:** When building a tree, the \"best\" split is chosen based on an impurity criterion, similar to `splitter=\"best\"` in standard decision trees [3].\n*   **Prediction:** In the scikit-learn implementation, the model combines classifiers by averaging their probabilistic predictions [3].\n\n### Comparison to Other Models\n*   **vs. Decision Trees:** While individual trees have high variance, Random Forests mitigate this by combining multiple trees [1, 3].\n*   **vs. Gradient Boosting (HGBT):** Random Forests use a majority vote (or probabilistic averaging) and typically rely on deep, complex trees. In contrast, boosting models are built sequentially to correct previous errors using shallower trees [2, 3]. Additionally, scikit-learn's Random Forest implementation uses exact splitting, whereas HGBT uses efficient binning [2].\n\n### Implementation Example\nTo implement a `RandomForestClassifier` in scikit-learn, you can use the following approach:\n\n```python\nfrom sklearn.ensemble import RandomForestClassifier\nX = [[0, 0], [1, 1]]\nY = [0, 1]\nclf = RandomForestClassifier(n_estimators=10)\nclf = clf.fit(X, Y)\n```\n\nRandom Forests are also capable of handling multi-output problems if the target `Y` is an array of shape `(n_samples, n_outputs)` [1].",
+        "sources": [
+            {
+                "id": 1,
+                "title": "Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+                "url": "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "score": 3.2903823852539062
+            },
+            {
+                "id": 2,
+                "title": "Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+                "url": "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "score": 2.1905288696289062
+            },
+            {
+                "id": 3,
+                "title": "Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+                "url": "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "score": 2.060576915740967
+            },
+            {
+                "id": 4,
+                "title": "Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+                "url": "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "score": 2.027550220489502
+            },
+            {
+                "id": 5,
+                "title": "Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+                "url": "https://github.com/scikit-learn/scikit-learn/blob/3426b1c6a974eff135d8a36291f96203fad0a4db/doc/modules/ensemble.rst",
+                "score": 1.9499402046203613
+            }
+        ],
+        "response_time": 4.47,
+        "citation_present": true,
+        "invalid_citations": [],
+        "human_review": {
+            "correctness": null,
+            "groundedness": null,
+            "completeness": null
+        }
+    },
+    {
+        "organization": "all",
+        "question": "What is the refund policy of fictional company Zentarix?",
+        "answer": "The provided documentation does not contain information regarding a refund policy for a company named Zentarix. The documents consist of technical documentation related to Python 3.x, including email policy options, Zstandard bindings, and deprecations for `asyncio` event loop policies [1, 2, 3, 5].",
+        "sources": [
+            {
+                "id": 1,
+                "title": "What’s New In Python 3.5 — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/whatsnew/3.5.html",
+                "score": -11.03390884399414
+            },
+            {
+                "id": 2,
+                "title": "History and License — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/license.html",
+                "score": -11.090620040893555
+            },
+            {
+                "id": 3,
+                "title": "What’s new in Python 3.14 — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/whatsnew/3.14.html",
+                "score": -11.128850936889648
+            },
+            {
+                "id": 4,
+                "title": "History and License — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/license.html",
+                "score": -11.217233657836914
+            },
+            {
+                "id": 5,
+                "title": "What’s New In Python 3.13 — Python 3.15.3 documentation",
+                "url": "https://docs.python.org/3.15/whatsnew/3.13.html",
+                "score": -11.23316764831543
+            }
+        ],
+        "response_time": 3.2,
+        "citation_present": true,
+        "invalid_citations": [],
+        "human_review": {
+            "correctness": null,
+            "groundedness": null,
+            "completeness": null
+        }
+    }
+]
