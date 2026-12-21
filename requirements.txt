@@ -1,14 +1,16 @@
-torch
-sentence-transformers
-transformers
-faiss-cpu
-numpy
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.14.1+cpu
+sentence-transformers==5.7.0
+transformers==5.27.1
+faiss-cpu==1.16.1
+numpy==2.4.6
+streamlit==1.68.0
+google-genai==3.12.0
+python-dotenv==1.2.4
 beautifulsoup4
 lxml
 markdownify
-google-genai
-python-dotenv
 requests
 fastapi
 uvicorn
-streamlit
