@@ -1,191 +1,113 @@
 # OpenKnowledge AI
 
-OpenKnowledge AI is a multi-source technical knowledge assistant built using Retrieval-Augmented Generation (RAG). It helps developers ask questions about Python, FastAPI, PyTorch, and scikit-learn and receive answers supported by documentation and source references.
+A Retrieval-Augmented Generation (RAG) assistant that answers technical questions using official Python, FastAPI, PyTorch, and scikit-learn documentation.
 
-The project also supports general conversation through the Google Gemini API. A model-based routing layer distinguishes casual messages from technical questions, allowing users to interact naturally with the assistant without requiring hard-coded greeting responses.
-
-## Problem Statement
-
-Developers often spend considerable time searching documentation, reading multiple pages, and locating relevant code examples. OpenKnowledge AI brings documentation from multiple open-source projects into a single searchable knowledge system.
-
-Instead of relying entirely on an LLM's internal knowledge, the application retrieves relevant documentation before generating technical answers.
+The system combines semantic search, keyword search, and reranking to find relevant information. Google Gemini generates answers using the retrieved context and provides source references. The assistant also includes conversational routing for general chat.
 
 ## Features
 
-- Multi-source documentation search with organization filtering.
-- HTML, Markdown, and reStructuredText document ingestion.
-- Document cleaning, validation, deduplication, and token-aware chunking.
-- Semantic search using normalized text embeddings and FAISS.
-- Keyword search using SQLite FTS5 and BM25.
-- Hybrid retrieval using Reciprocal Rank Fusion (RRF).
-- Cross-encoder reranking of retrieved passages.
-- Gemini-powered answer generation with source citations.
-- Model-based routing for technical questions and general conversation.
-- Streamlit chat interface with response status, conversation display, and source links.
-- Optional FastAPI backend.
-- Retrieval and generation evaluation scripts.
+- Search documentation across four open-source projects.
+- Retrieve relevant passages using FAISS and BM25.
+- Improve retrieval relevance through hybrid search and cross-encoder reranking.
+- Generate documentation-grounded answers with source citations.
+- Support general conversation through Gemini.
+- Filter search results by organization.
+- Interact through a Streamlit chat interface or an optional FastAPI backend.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Technical documentation] --> B[Extraction and cleaning]
-    B --> C[Document validation and merging]
-    C --> D[Token-aware chunking]
-    D --> E[Embedding generation]
-    E --> F[FAISS vector indexes]
-    D --> G[SQLite FTS5 keyword index]
+```text
+Documentation
+    |
+Extraction, cleaning and validation
+    |
+Chunking and embedding generation
+    |
+FAISS vector indexes + SQLite keyword index
 
-    H[User question] --> I[Streamlit interface]
-    I --> J[Gemini intent routing]
-    J -->|General conversation| K[Gemini response]
-    J -->|Technical question| L[Hybrid retrieval]
-    F --> L
-    G --> L
-    L --> M[Reciprocal Rank Fusion]
-    M --> N[Cross-encoder reranking]
-    N --> O[Gemini grounded answer generation]
-    O --> P[Answer and source citations]
-    K --> Q[Chat response]
-    P --> I
-    Q --> I
+User query
+    |
+Intent routing
+    |
+    +-- General chat --> Gemini --> Response
+    |
+    +-- Technical query
+            |
+        Hybrid retrieval
+            |
+        Cross-encoder reranking
+            |
+        Gemini
+            |
+        Answer with source citations
 ```
-
-The embedding and reranking models handle retrieval locally or on the deployment server. Gemini handles language generation through its API. Ollama and a locally hosted generative LLM are not required.
 
 ## Technology Stack
 
 | Component | Technology |
 | --- | --- |
-| Programming language | Python 3.11 |
-| Document processing | Beautiful Soup, lxml, markdownify |
-| Deep learning framework | PyTorch |
-| Embedding model | BAAI/bge-small-en-v1.5 |
-| Embedding framework | Sentence Transformers |
-| Vector search | FAISS |
-| Keyword search | SQLite FTS5 / BM25 |
-| Rank fusion | Reciprocal Rank Fusion |
-| Reranking model | cross-encoder/ms-marco-MiniLM-L6-v2 |
-| Language model | Google Gemini, configurable through environment variables |
+| Language | Python 3.11 |
 | Frontend | Streamlit |
-| Optional backend | FastAPI, Uvicorn |
-| Version control | Git and GitHub |
+| Backend | FastAPI, Uvicorn |
+| Embeddings | BAAI/bge-small-en-v1.5 |
+| Vector search | FAISS |
+| Keyword search | SQLite FTS5, BM25 |
+| Hybrid search | Reciprocal Rank Fusion |
+| Reranking | MiniLM cross-encoder |
+| Answer generation | Google Gemini API |
+| ML framework | PyTorch, Sentence Transformers |
 
 ## Dataset
 
-The knowledge base is constructed from open-source technical documentation.
-
-| Source | Document chunks |
+| Documentation | Chunks |
 | --- | ---: |
 | [Python](https://docs.python.org/) | 18,776 |
 | [FastAPI](https://fastapi.tiangolo.com/) | 1,501 |
 | [PyTorch](https://docs.pytorch.org/) | 3,750 |
-| [scikit-learn](https://scikit-learn.org/stable/) | 2,850 |
-| Total | 26,877 |
+| [scikit-learn](https://scikit-learn.org/) | 2,850 |
+| **Total** | **26,877** |
 
-- Combined documents: 1,172
-- Chunk size: 350 tokens
-- Chunk overlap: 50 tokens
-- Embedding dimension: 384
-- Embedding normalization: L2 normalization
-- Vector index: FAISS IndexIDMap2 with IndexFlatIP
-
-The dataset retains metadata such as document title, organization, source URL, version, heading, and chunk identifier. Separate FAISS indexes allow users to search one documentation source or the complete knowledge base.
-
-The original snapshots used during development were Python 3.15.3 documentation and Git repository commits recorded in the extracted documents for FastAPI, PyTorch, and scikit-learn.
-
-## Retrieval and Generation
-
-1. The query is embedded with the same embedding model used for the document chunks.
-2. FAISS retrieves semantically relevant passages.
-3. SQLite FTS5 retrieves keyword matches using BM25.
-4. Reciprocal Rank Fusion combines the semantic and keyword rankings.
-5. A cross-encoder reranks candidate passages according to relevance to the question.
-6. The selected passages are provided to Gemini as context.
-7. Gemini generates an answer and references the supplied sources.
-
-General conversation is routed directly to Gemini without document retrieval. Technical answers are instructed to use retrieved evidence and acknowledge insufficient information rather than invent answers.
-
-The displayed conversation history is not necessarily equivalent to model-side conversational memory.
+The knowledge base contains 1,172 processed documents, divided into chunks of 350 tokens with an overlap of 50 tokens. Each chunk is represented by a normalized 384-dimensional embedding and retains its source metadata.
 
 ## Evaluation
-
-The following results were recorded on the working local RAG pipeline before the addition of general conversation routing.
 
 | Metric | Result |
 | --- | ---: |
 | Retrieval test questions | 8 |
 | Hit Rate@5 | 100% (8/8) |
-| Mean Reciprocal Rank@5 | 0.7708 |
+| MRR@5 | 0.7708 |
 | Generation test questions | 5 |
-| Average generation response time | 12.65 seconds |
+| Average response time | 12.65 seconds |
 | Detected invalid citation IDs | 0 |
 
-The generation tests included an out-of-scope question to check whether the assistant would acknowledge missing information.
-
-These results are from a small development test set. Hit Rate@5 measures whether a relevant result was found in the top five; it does not measure overall answer accuracy. Valid citation identifiers also do not guarantee that every claim is supported by its cited passage.
-
-The updated conversational routing and larger-scale answer quality evaluation still require testing.
+These are local development results from a small test set before conversational routing was added. Hit Rate@5 is a retrieval metric, not overall answer accuracy. Further testing of answer correctness, citation support, and conversational routing is needed.
 
 ## Project Structure
 
 ```text
 OpenKnowledge-AI/
-|-- app.py
-|-- README.md
-|-- requirements.txt
-|-- .env.example
+|-- app.py                  # Streamlit interface
+|-- requirements.txt        # Python dependencies
+|-- .env.example            # Environment configuration template
 |-- .gitignore
 |-- .gitattributes
-|-- licenses/
-|   |-- Python_LICENSE.txt
-|   |-- FastAPI_LICENSE.txt
-|   |-- PyTorch_LICENSE.txt
-|   |-- PyTorch_NOTICE.txt
-|   `-- ScikitLearn_LICENSE.txt
-|-- processed_data/
-|   |-- chunks.jsonl
-|   |-- embedding_metadata.json
-|   |-- evaluation_results.json
-|   `-- generation_evaluation.json
-|-- vector_store/
-|   |-- all.faiss
-|   |-- python.faiss
-|   |-- fastapi.faiss
-|   |-- pytorch.faiss
-|   `-- scikit-learn.faiss
+|-- README.md
+|-- licenses/               # Third-party license notices
+|-- processed_data/         # Chunks, metadata and evaluation reports
+|-- vector_store/           # FAISS indexes
 `-- src/
-    |-- ingestion/
-    |   |-- html_extractor.py
-    |   |-- markdown_extractor.py
-    |   |-- source_extractor.py
-    |   |-- dataset_validator.py
-    |   |-- dataset_cleaner.py
-    |   `-- dataset_merger.py
-    |-- chunking/
-    |   `-- document_chunker.py
-    |-- embeddings/
-    |   |-- embedding_generator.py
-    |   `-- vector_store.py
-    |-- retrieval/
-    |   |-- semantic_retriever.py
-    |   |-- hybrid_retriever.py
-    |   `-- reranker.py
-    |-- generation/
-    |   |-- gemini_test.py
-    |   `-- rag_generator.py
-    |-- evaluation/
-    |   |-- retrieval_evaluator.py
-    |   `-- generation_evaluator.py
-    `-- backend/
-        `-- main.py
+    |-- ingestion/          # Document extraction and cleaning
+    |-- chunking/           # Token-aware document splitting
+    |-- embeddings/         # Embedding and index generation
+    |-- retrieval/          # Semantic search, hybrid search and reranking
+    |-- generation/         # Gemini and RAG pipeline
+    |-- evaluation/         # Retrieval and generation tests
+    `-- backend/            # FastAPI application
 ```
 
-The structure above includes the retrieval artifacts required for deployment. The final GitHub artifact upload must be completed before a fresh clone can run as-is.
+## Getting Started
 
-## Installation
-
-Requirements: Python 3.11, Git, an internet connection for initial model downloads and Gemini API requests, and a Gemini API key.
+### Installation
 
 Clone the repository:
 
@@ -194,131 +116,73 @@ git clone https://github.com/Jayaprakash7-bit/OpenKnowledge-AI.git
 cd OpenKnowledge-AI
 ```
 
-Create a virtual environment using Python 3.11 and activate it.
-
-Windows PowerShell:
+Create and activate a Python 3.11 virtual environment. On Windows PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Linux or macOS:
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-```
-
-Install the dependencies in the new environment:
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
-The deployment dependencies are intended for CPU execution. An existing CUDA-enabled development environment does not need to be replaced.
+If using an existing environment, use its Python interpreter instead.
 
-Create a local `.env` file by copying `.env.example`. Set your API key and preferred supported Gemini model:
+### Configuration
+
+Copy `.env.example` to `.env` and configure the Gemini API key and model.
 
 ```dotenv
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
-API keys can be created in [Google AI Studio](https://aistudio.google.com/app/apikey). If the configured model is unavailable for your account, replace it with an available Gemini model.
+Obtain your key from [Google AI Studio](https://aistudio.google.com/app/apikey). Use a Gemini model supported by your account. Never commit the actual API key.
 
-Never commit the actual `.env` file or an API key to GitHub.
+The application requires `processed_data/chunks.jsonl`, `processed_data/embedding_metadata.json`, and the corresponding FAISS indexes in `vector_store/`. These artifacts must match one another. If they are not present in the cloned repository, obtain them from the maintainer or rebuild the indexes from the original documentation before launching. Initial model downloads require internet access.
 
-Before running the application, verify that `processed_data/chunks.jsonl`, `processed_data/embedding_metadata.json`, and the five FAISS indexes are present. These files must correspond to the same dataset and embedding model. The SQLite keyword index is generated automatically.
-
-The first launch may need to download the embedding and reranking models. Cloud installations must allow these downloads or provide a populated model cache.
-
-## Running the Application
-
-Start the Streamlit frontend from the project root:
+### Run
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open http://localhost:8501 in your browser.
+Open http://localhost:8501.
 
-For the existing Windows Conda environment stored directly in the project's `.venv` directory, the equivalent command is:
-
-```powershell
-& ".\.venv\python.exe" -m streamlit run app.py
-```
-
-Try asking:
-
-- How do Python lists and tuples differ?
-- How do I create a GET endpoint in FastAPI?
-- Explain automatic differentiation in PyTorch using Python.
-- How does Random Forest classification work?
-- Hello, how can you help me?
-
-The optional FastAPI backend can be started separately:
+To run the optional API:
 
 ```bash
 python -m uvicorn src.backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Interactive API documentation is available at http://127.0.0.1:8000/docs.
+API documentation: http://127.0.0.1:8000/docs
 
-The Streamlit application does not require the FastAPI server to run separately.
-
-## Running Evaluations
+### Run Evaluations
 
 ```bash
 python -m src.evaluation.retrieval_evaluator
 python -m src.evaluation.generation_evaluator
 ```
 
-Results are saved in `processed_data/`. Generation evaluation requires a configured Gemini API key and consumes API quota.
+Evaluation reports are stored in `processed_data/`.
 
 ## Deployment
 
-The application is designed for CPU-compatible cloud deployment, with Streamlit as the entry point and Gemini as the remote generation provider.
+The application is intended to support CPU-based cloud hosting with Streamlit and the Gemini API. Deployment requires the retrieval artifacts, sufficient memory for the search models, and securely configured API credentials.
 
-1. Ensure all source files and required retrieval artifacts are uploaded to GitHub.
-2. Select a compatible Python 3.11 cloud environment with sufficient memory for both retrieval models and indexes.
-3. Configure `app.py` as the Streamlit entry point and install `requirements.txt`.
-4. Add `GEMINI_API_KEY` and `GEMINI_MODEL` through the hosting platform's secure secret or environment-variable configuration. If using Streamlit secrets, ensure they are exposed to the application's environment.
-5. Allow initial model downloads and creation of the SQLite keyword index.
-6. Test technical questions, general conversation, source links, and error handling.
+Cloud deployment has not yet been verified. A successful cloud deployment will not require the developer's laptop or Ollama server to remain running.
 
-Cloud deployment has not yet been verified. Once deployed successfully, the application can operate without the developer's laptop or Ollama server running.
+## Future Improvements
 
-## Security and Repository Files
+- Expand the evaluation dataset and measure answer correctness.
+- Improve conversational context and citation faithfulness.
+- Enable incremental documentation updates.
+- Add authentication, rate limiting, and automated tests.
 
-The repository should contain source code, documentation, dependency configuration, evaluation reports, required retrieval artifacts, and third-party license notices.
+## Licenses
 
-Keep API keys, the local virtual environment, raw cloned repositories, temporary files, model caches, and unnecessary intermediate datasets out of version control. Do not expose the Gemini key in frontend code.
-
-For public deployment, API usage limits, rate limiting, and secret rotation are recommended.
-
-## Limitations and Future Improvements
-
-- Expand the evaluation dataset and measure retrieval recall, answer correctness, and citation faithfulness.
-- Test conversational routing and improve support for follow-up questions.
-- Improve retrieval relevance for language-specific requests and incomplete generated API documentation.
-- Add document version selection and incremental index updates.
-- Add authentication, request limits, automated tests, and deployment monitoring.
-- Measure end-to-end latency and optimize memory usage on cloud servers.
-
-## Documentation Sources and Licenses
-
-The indexed content originates from the Python Software Foundation, FastAPI, PyTorch, and scikit-learn documentation. Their respective license and notice files are retained in the `licenses/` directory. Third-party content remains subject to its original licensing terms.
-
-This is an independent portfolio project and is not an official product of those organizations. No separate license for the original application code has been selected.
+Documentation is sourced from the Python, FastAPI, PyTorch, and scikit-learn projects. Their respective licenses and notices are retained in the `licenses/` directory. This project is independent and is not affiliated with those organizations.
 
 ## Author
 
 Jayaprakash P
 
-GitHub: [Jayaprakash7-bit](https://github.com/Jayaprakash7-bit)
-
-Repository: [OpenKnowledge-AI](https://github.com/Jayaprakash7-bit/OpenKnowledge-AI)
-
- 
- 
+[GitHub](https://github.com/Jayaprakash7-bit)
