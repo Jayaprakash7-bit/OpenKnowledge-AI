@@ -112,7 +112,7 @@ if question and question.strip():
 
         try:
 
-            with st.spinner("Loading retrieval models..."):
+            with st.spinner("Thinking..."):
                 worker, generator = load_generator()
 
             with st.spinner("Searching documentation..."):
